@@ -1,7 +1,10 @@
 
+import java.util.Scanner;
+
 public class Examen {
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
         int[][] mundo = {
             {0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -46,17 +49,21 @@ public class Examen {
             {0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
         };
 
-        String[] mosaicos = {" . ", "~~~", "^Y^", "/^\\", "[#]", " = "};
-
-        int filaCursor = 20;
-        int columnaCursor = 40;
-        String mosaicoCursor = "<0>";
-
+        int[] filaCursor = {20};
+        int[] columnaCursor = {40};
         final int VIEW_PORT = 5;
+        final int VALOR = 0;
 
-        limpiarPantalla();
-        imprimirMapa(mundo, VIEW_PORT, filaCursor, columnaCursor, mosaicos, mosaicoCursor);
-
+        //int numeroDeChinchetas = 0;
+        //final int MAXIMO_CHINCHETAS = 5;
+        //String mosaicoChincheta = "(P)";
+        boolean[] jugando = {true};
+        do {
+            limpiarPantalla();
+            imprimirMapa(mundo, VIEW_PORT, filaCursor, columnaCursor);
+            mover(filaCursor, columnaCursor, jugando, sc);
+     
+        } while (jugando[VALOR]);
     }
 
     static void limpiarPantalla() {
@@ -64,11 +71,14 @@ public class Examen {
         System.out.flush();
     }
 
-    private static void imprimirMapa(int[][] mundo, int VIEW_PORT, int filaCursor, int columnaCursor, String[] mosaicos, String mosaicoCursor) {
-        for (int fila = filaCursor - VIEW_PORT; fila <= filaCursor + VIEW_PORT; fila++) {
-            System.out.println();
-            for (int columna = columnaCursor - VIEW_PORT; columna <= columnaCursor + VIEW_PORT; columna++) {
-                if (fila == filaCursor && columna == columnaCursor) {
+    private static void imprimirMapa(int[][] mundo, int VIEW_PORT, int[] filaCursor, int[] columnaCursor) {
+        String[] mosaicos = {" . ", "~~~", "^Y^", "/^\\", "[#]", " = "};
+        String mosaicoCursor = "<0>";
+        final int VALOR = 0;
+
+        for (int fila = filaCursor[VALOR] - VIEW_PORT; fila <= filaCursor[VALOR] + VIEW_PORT; fila++) {
+            for (int columna = columnaCursor[VALOR] - VIEW_PORT; columna <= columnaCursor[VALOR] + VIEW_PORT; columna++) {
+                if (fila == filaCursor[VALOR] && columna == columnaCursor[VALOR]) {
                     System.out.print(mosaicoCursor);
                 } else {
                     System.out.print(mosaicos[mundo[fila][columna]]);
@@ -76,5 +86,29 @@ public class Examen {
             }
             System.out.println();
         }
+        System.out.println("Posición: (" + filaCursor + ", " + columnaCursor + ") | Chinchetas");
     }
+
+    private static void mover(int[] filaCursor, int[] columnaCursor, boolean[] jugando, Scanner sc) {
+        final int VALOR = 0;
+        System.out.print("WASD (P colocar o quitar chincheta)(Q para salir) -> ");
+        String opcionDelUsuario = sc.nextLine();
+
+        if (opcionDelUsuario.equalsIgnoreCase("w")) {
+            filaCursor[VALOR]--;
+        } else if (opcionDelUsuario.equalsIgnoreCase("a")) {
+            columnaCursor[VALOR]--;
+        } else if (opcionDelUsuario.equalsIgnoreCase("s")) {
+            filaCursor[VALOR]++;
+        } else if (opcionDelUsuario.equalsIgnoreCase("d")) {
+            columnaCursor[VALOR]++;
+        } else if (opcionDelUsuario.equalsIgnoreCase("p")) {
+            //colocar chincheta
+        } else if (opcionDelUsuario.equalsIgnoreCase("q")) {
+            jugando[VALOR] = !jugando[VALOR];
+        }
+    }
+
+
+
 }
