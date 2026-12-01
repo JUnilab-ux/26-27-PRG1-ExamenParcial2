@@ -55,7 +55,7 @@ public class Examen {
         final int VIEW_PORT = 5;
 
         limpiarPantalla();
-        imprimirMapa(mundo, filaCursor, columnaCursor, mosaicos, mosaicoCursor);
+        imprimirMapa(mundo, VIEW_PORT, filaCursor, columnaCursor, mosaicos, mosaicoCursor);
 
     }
 
@@ -64,10 +64,10 @@ public class Examen {
         System.out.flush();
     }
 
-    private static void imprimirMapa(int[][] mundo, int filaCursor, int columnaCursor, String[] mosaicos, String mosaicoCursor) {
-        for (int fila = 0; fila < mundo.length; fila++) {
+    private static void imprimirMapa(int[][] mundo, int VIEW_PORT, int filaCursor, int columnaCursor, String[] mosaicos, String mosaicoCursor) {
+        for (int fila = filaCursor - VIEW_PORT; fila <= filaCursor + VIEW_PORT; fila++) {
             System.out.println();
-            for (int columna = 0; columna < mundo[fila].length; columna++) {
+            for (int columna = columnaCursor - VIEW_PORT; columna <= columnaCursor + VIEW_PORT; columna++) {
                 if (fila == filaCursor && columna == columnaCursor) {
                     System.out.print(mosaicoCursor);
                 } else {
