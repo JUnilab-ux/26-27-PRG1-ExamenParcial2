@@ -54,14 +54,11 @@ public class Examen {
         final int VIEW_PORT = 5;
         final int VALOR = 0;
 
-        //int numeroDeChinchetas = 0;
-        //final int MAXIMO_CHINCHETAS = 5;
-        //String mosaicoChincheta = "(P)";
         boolean[] jugando = {true};
         do {
             limpiarPantalla();
             imprimirMapa(mundo, VIEW_PORT, filaCursor, columnaCursor);
-            mover(filaCursor, columnaCursor, jugando, sc);
+            alterarValor(filaCursor, columnaCursor, jugando, sc);
      
         } while (jugando[VALOR]);
     }
@@ -74,7 +71,12 @@ public class Examen {
     private static void imprimirMapa(int[][] mundo, int VIEW_PORT, int[] filaCursor, int[] columnaCursor) {
         String[] mosaicos = {" . ", "~~~", "^Y^", "/^\\", "[#]", " = "};
         String mosaicoCursor = "<0>";
+        //String mosaicoChincheta = "(P)";
+        
         final int VALOR = 0;
+        //final int MAXIMO_CHINCHETAS = 5;
+
+        //int numeroDeChinchetas = 0;
 
         for (int fila = filaCursor[VALOR] - VIEW_PORT; fila <= filaCursor[VALOR] + VIEW_PORT; fila++) {
             for (int columna = columnaCursor[VALOR] - VIEW_PORT; columna <= columnaCursor[VALOR] + VIEW_PORT; columna++) {
@@ -86,10 +88,10 @@ public class Examen {
             }
             System.out.println();
         }
-        System.out.println("Posición: (" + filaCursor + ", " + columnaCursor + ") | Chinchetas");
+        System.out.println("Posición: (" + filaCursor[VALOR] + ", " + columnaCursor[VALOR] + ") | Chinchetas");
     }
 
-    private static void mover(int[] filaCursor, int[] columnaCursor, boolean[] jugando, Scanner sc) {
+    private static void alterarValor(int[] filaCursor, int[] columnaCursor, boolean[] jugando, Scanner sc) {
         final int VALOR = 0;
         System.out.print("WASD (P colocar o quitar chincheta)(Q para salir) -> ");
         String opcionDelUsuario = sc.nextLine();
@@ -103,7 +105,7 @@ public class Examen {
         } else if (opcionDelUsuario.equalsIgnoreCase("d")) {
             columnaCursor[VALOR]++;
         } else if (opcionDelUsuario.equalsIgnoreCase("p")) {
-            //colocar chincheta
+            //Aumentar numero de chinchetas
         } else if (opcionDelUsuario.equalsIgnoreCase("q")) {
             jugando[VALOR] = !jugando[VALOR];
         }
